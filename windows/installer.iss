@@ -2,7 +2,7 @@
 ; Installateur Inno Setup 6 : installe pour l'utilisateur courant (pas de droits admin),
 ; enregistre l'écran de veille et ajoute un raccourci « Mosaic Saver » au menu Démarrer.
 #define AppName "Mosaic Saver"
-#define AppVersion "0.1.0"
+#define AppVersion "0.1.1"
 
 [Setup]
 AppId={{6F3B2C1E-8A4D-4E5B-9C7A-2D1E0F4B5A69}
