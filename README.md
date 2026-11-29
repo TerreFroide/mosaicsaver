@@ -9,7 +9,7 @@ Un économiseur d'écran qui fait un zoom infini en photomosaïque. Il affiche u
 Rien d'autre à installer : Python, les bibliothèques et l'interface sont inclus.
 
 **Windows 10 / 11**
-1. Télécharger `MosaicSaver-Setup-<version>.exe` (page *Releases* du projet).
+1. Télécharger `MosaicSaver-Setup-<version>.exe` (page [*Releases*](https://github.com/TerreFroide/mosaicsaver/releases) du projet).
 2. Double-cliquer dessus. Si Windows affiche « Windows a protégé votre ordinateur », cliquer sur *Informations complémentaires* puis *Exécuter quand même* : l'installateur n'est pas encore signé numériquement.
 3. Suivre l'installateur (aucun droit administrateur requis). À la fin, l'assistant de démarrage s'ouvre.
 

@@ -9,7 +9,7 @@ A screen saver with an infinite photo-mosaic zoom. It shows a photo and zooms in
 Nothing else to install: Python, the libraries and the interface are included.
 
 **Windows 10 / 11**
-1. Download `MosaicSaver-Setup-<version>.exe` (the project's *Releases* page).
+1. Download `MosaicSaver-Setup-<version>.exe` (the project's [*Releases*](https://github.com/TerreFroide/mosaicsaver/releases) page).
 2. Double-click it. If Windows shows "Windows protected your PC", click *More info* then *Run anyway*: the installer is not digitally signed yet.
 3. Follow the installer (no administrator rights needed). At the end, the getting-started assistant opens.
 

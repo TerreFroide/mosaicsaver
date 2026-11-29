@@ -1,6 +1,6 @@
 # Publier Mosaic Saver
 
-Ce guide va de zéro à une version téléchargeable sur GitHub, puis présente sa soumission à **winget** (Windows) et à **AppImageHub** (Linux). Dans les commandes, remplacez `UTILISATEUR` par votre nom d'utilisateur GitHub.
+Ce guide va de zéro à une version téléchargeable sur GitHub, puis présente sa soumission à **winget** (Windows) et à **AppImageHub** (Linux). Le dépôt est <https://github.com/TerreFroide/mosaicsaver> (l'étape 1 est déjà faite) ; dans les commandes, `UTILISATEUR` = `TerreFroide`.
 
 ## 1. Dépôt GitHub (une seule fois)
 
