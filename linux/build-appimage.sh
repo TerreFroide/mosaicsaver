@@ -12,7 +12,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 PY="${PYTHON:-python3}"
 VENV="$ROOT/.venv-build"
-VERSION="$($PY -c 'import re;print(re.search(r"\"(.+)\"", open("mosaicsaver/__init__.py").read()).group(1))')"
+VERSION="$(sed -n 's/^__version__ = "\(.*\)"$/\1/p' mosaicsaver/__init__.py)"
 ARCH="$(uname -m)"
 
 if [ ! -x "$VENV/bin/python" ]; then

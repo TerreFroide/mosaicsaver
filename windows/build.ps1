@@ -11,7 +11,8 @@ Set-Location $root
 $venv = Join-Path $root ".venv-win"
 if (-not (Test-Path "$venv\Scripts\python.exe")) {
     Write-Host "== Création de l'environnement Python ($venv)"
-    py -3 -m venv $venv
+    # $env:PYTHON : interpréteur imposé (CI) ; sinon le lanceur py de python.org
+    if ($env:PYTHON) { & $env:PYTHON -m venv $venv } else { py -3 -m venv $venv }
 }
 $py = "$venv\Scripts\python.exe"
 & $py -m pip install --upgrade pip
