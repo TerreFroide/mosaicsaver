@@ -1,0 +1,119 @@
+# Mosaic Saver — Copyright (c) 2026 Denis Grenier & Claude AI (Anthropic)
+# Licence PolyForm Noncommercial 1.0.0 — voir le fichier LICENSE.
+"""Point d'entrée : python -m mosaicsaver [index|run|preview|daemon|config]
+
+Compatible avec la convention Windows des économiseurs (.scr) :
+  /s plein écran · /c[:hwnd] configuration · /p <hwnd> aperçu (ignoré) · sans argument = configuration
+"""
+import argparse
+import multiprocessing
+import os
+import shutil
+import subprocess
+import sys
+
+from . import config as C
+from .i18n import set_language, tr
+
+
+def daemon(cfg, args):
+    """Linux : lance l'économiseur après N minutes d'inactivité (voir idle.py :
+    Wayland natif, GNOME, X11 ou swayidle ; rien à installer en général)."""
+    from . import idle
+    from .indexer import run_index
+    try:
+        run_index(cfg, quiet=True)
+    except Exception as e:
+        print(f"index: {e}", file=sys.stderr)
+    minutes = args.idle if args.idle else cfg["daemon"]["idle_minutes"]
+    eng, errors = idle.detect()
+    if eng is None:
+        raise SystemExit(tr("daemon.need_swayidle", cmd=C.install_cmd("swayidle"))
+                         + "\n  " + "\n  ".join(errors))
+    print(f"idle: {eng.name}, {minutes:g} min", flush=True)
+    prog, a = C.self_cmd("run", config=args.config)
+    while True:
+        eng.wait_idle(minutes * 60)
+        # l'économiseur se ferme tout seul au moindre mouvement
+        subprocess.run([prog, *a], cwd=str(C.work_dir()))
+
+
+def windows_args(argv):
+    """Traduit les arguments Windows (/s, /c:1234, /p 1234...) en sous-commandes."""
+    if not argv:
+        # sans argument (« Paramètres » d'un .scr Windows, double-clic sur l'exécutable
+        # ou l'AppImage) : configuration
+        return ["config"]
+    flag = argv[0].lower()
+    if flag[:1] in "/-" and flag[1:2] in ("s", "c", "p") and len(flag.split(":")[0]) == 2:
+        return {"s": ["run"], "c": ["config"], "p": ["noop"]}[flag[1]]
+    return argv
+
+
+def main(argv=None):
+    multiprocessing.freeze_support()  # indispensable pour l'indexation parallèle une fois empaqueté
+    argv = windows_args(list(sys.argv[1:] if argv is None else argv))
+    set_language(None)
+    pre = argparse.ArgumentParser(add_help=False)
+    pre.add_argument("--config")
+    known, _ = pre.parse_known_args(argv)
+    try:
+        cfg = C.load(known.config)
+    except Exception as e:
+        raise SystemExit(f"{known.config or C.config_path()}: {e}")
+    set_language(cfg.get("language"))
+
+    ap = argparse.ArgumentParser(prog="mosaicsaver", description=tr("cli.description"))
+    ap.add_argument("--config", help=tr("cli.config"))
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    p = sub.add_parser("index", help=tr("cli.index"))
+    p.add_argument("--force", action="store_true", help=tr("cli.force"))
+    p = sub.add_parser("run", help=tr("cli.run"))
+    p.add_argument("--window", action="store_true", help=tr("cli.window"))
+    p.add_argument("--record", help=tr("cli.record"))
+    p.add_argument("--duration", type=float, help=tr("cli.duration"))
+    p.add_argument("--screens", type=int, help=tr("cli.screens"))
+    p.add_argument("--stats", action="store_true", help=tr("cli.stats"))
+    sub.add_parser("preview", help=tr("cli.preview"))
+    p = sub.add_parser("config", help=tr("cli.gui"))
+    p.add_argument("--path", action="store_true", help=tr("cli.path"))
+    p = sub.add_parser("daemon", help=tr("cli.daemon"))
+    p.add_argument("--idle", type=float, help=tr("cli.idle"))
+    sub.add_parser("noop")
+    args = ap.parse_args(argv)
+
+    if args.cmd == "noop":
+        return
+    if args.cmd == "index":
+        from .indexer import run_index
+        run_index(cfg, force=args.force)
+    elif args.cmd in ("run", "preview"):
+        from .saver import Saver
+        windowed = args.cmd == "preview" or args.window
+        Saver(cfg, windowed=windowed, record=getattr(args, "record", None),
+              duration=getattr(args, "duration", None),
+              screens=getattr(args, "screens", None),
+              stats=getattr(args, "stats", False)).run()
+    elif args.cmd == "config":
+        path = args.config or C.config_path()
+        if args.path:
+            print(path)
+            return
+        try:
+            from .gui import main as gui_main
+        except ImportError as e:  # Qt absent : on ouvre le fichier texte
+            print(tr("cli.gui_unavailable", e=e, path=path))
+            if sys.platform == "win32":
+                os.startfile(path)
+            else:
+                opener = "open" if sys.platform == "darwin" else "xdg-open"
+                if shutil.which(opener):
+                    subprocess.Popen([opener, str(path)])
+            return
+        sys.exit(gui_main(path))
+    elif args.cmd == "daemon":
+        daemon(cfg, args)
+
+
+if __name__ == "__main__":
+    main()

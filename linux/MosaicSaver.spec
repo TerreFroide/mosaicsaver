@@ -1,0 +1,28 @@
+# -*- mode: python ; coding: utf-8 -*-
+# Mosaic Saver — Copyright (c) 2026 Denis Grenier & Claude AI (Anthropic) — licence PolyForm Noncommercial 1.0.0
+# PyInstaller (Linux) : pyinstaller --noconfirm --clean linux/MosaicSaver.spec
+# Produit dist/MosaicSaver/, ensuite emballé en AppImage par linux/build-appimage.sh.
+import importlib.util
+from pathlib import Path
+
+root = Path(SPECPATH).parent
+datas = [(str(root / f), ".") for f in
+         ("README.md", "README.en.md", "LICENSE", "THIRD-PARTY-NOTICES.md", "icon.png") if (root / f).exists()]
+
+# une seule liaison Qt : PySide6 si disponible (construction officielle), sinon PyQt6
+qt = "PySide6" if importlib.util.find_spec("PySide6") else "PyQt6"
+other = {"PySide6": "PyQt6", "PyQt6": "PySide6"}[qt]
+
+a = Analysis(
+    [str(root / "launcher.py")],
+    pathex=[str(root)],
+    datas=datas,
+    hiddenimports=["pi_heif", f"{qt}.QtCore", f"{qt}.QtGui", f"{qt}.QtWidgets"],
+    excludes=["pillow_heif", other, "PyQt5", "tkinter", "matplotlib", "IPython", "pytest",
+              f"{qt}.QtWebEngineCore", f"{qt}.QtWebEngineWidgets", f"{qt}.QtQml",
+              f"{qt}.QtQuick", f"{qt}.QtMultimedia", f"{qt}.Qt3DCore", f"{qt}.QtPdf"],
+    noarchive=False,
+)
+pyz = PYZ(a.pure)
+exe = EXE(pyz, a.scripts, [], exclude_binaries=True, name="MosaicSaver", console=True, strip=True)
+coll = COLLECT(exe, a.binaries, a.datas, strip=True, name="MosaicSaver")

@@ -1,0 +1,7 @@
+pygame-ce>=2.5
+numpy
+Pillow
+scipy
+PySide6-Essentials
+pi-heif
+pyinstaller>=6.10

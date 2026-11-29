@@ -1,0 +1,17 @@
+# Mosaic Saver — Copyright (c) 2026 Denis Grenier & Claude AI (Anthropic) — licence PolyForm Noncommercial 1.0.0
+# Service utilisateur systemd (modèle). Le plus simple : cocher la case de l'onglet
+# Démarrage dans la configuration. Manuellement, depuis le dossier du projet :
+#   sed "s|@INSTALL_DIR@|$PWD|g" mosaicsaver.service > ~/.config/systemd/user/mosaicsaver.service
+# puis : systemctl --user enable --now mosaicsaver
+[Unit]
+Description=Mosaic Saver (economiseur d'ecran photomosaique)
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=@INSTALL_DIR@/mosaicsaver.sh daemon
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=graphical-session.target

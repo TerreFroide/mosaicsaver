@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Mosaic Saver — Copyright (c) 2026 Denis Grenier & Claude AI (Anthropic) — PolyForm Noncommercial 1.0.0 -->
+<!-- Fiche AppStream : lue par AppImageHub, les logithèques (Discover, GNOME Logiciels) et Flathub.
+     @GITHUB_REPO@ est remplacé par packaging/prepare_release.py (ex. utilisateur/mosaicsaver). -->
+<component type="desktop-application">
+  <id>mosaicsaver</id>
+  <name>Mosaic Saver</name>
+  <summary>Infinite photo-mosaic zoom screen saver</summary>
+  <summary xml:lang="fr">Économiseur d'écran : zoom infini en photomosaïque</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>LicenseRef-proprietary=https://polyformproject.org/licenses/noncommercial/1.0.0/</project_license>
+  <developer id="mosaicsaver">
+    <name>Denis Grenier &amp; Claude AI (Anthropic)</name>
+  </developer>
+  <description>
+    <p>
+      Mosaic Saver shows one of your photos, then zooms into it endlessly. The photo becomes
+      pixelated and each "pixel" turns into another of your photos with a matching color.
+      One of them fills the screen at the end of the zoom, and the journey goes on.
+    </p>
+    <p>
+      A getting-started assistant asks for your photo folder; the screen saver then starts
+      by itself when the computer is idle (Wayland, GNOME and X11, nothing else to install).
+      Interface in 10 languages, multi-monitor support, low CPU and GPU load.
+    </p>
+    <p xml:lang="fr">
+      Mosaic Saver affiche une de vos photos puis zoome dedans sans fin. La photo se pixelise
+      et chaque « pixel » devient une autre de vos photos de couleur proche. L'une d'elles
+      remplit l'écran à la fin du zoom, et le voyage continue.
+    </p>
+    <p>Free for non-commercial use and for charitable organizations (PolyForm Noncommercial 1.0.0).</p>
+  </description>
+  <launchable type="desktop-id">mosaicsaver.desktop</launchable>
+  <url type="homepage">https://github.com/@GITHUB_REPO@</url>
+  <url type="bugtracker">https://github.com/@GITHUB_REPO@/issues</url>
+  <categories>
+    <category>Settings</category>
+    <category>Graphics</category>
+  </categories>
+  <keywords>
+    <keyword>screensaver</keyword>
+    <keyword>screen saver</keyword>
+    <keyword>photo mosaic</keyword>
+    <keyword>zoom</keyword>
+  </keywords>
+  <!-- Captures : ajouter docs/screenshot-1.png au dépôt (avec des photos publiables), puis
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/@GITHUB_REPO@/main/docs/screenshot-1.png</image>
+    </screenshot>
+  </screenshots>
+  -->
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-11-29"/>
+  </releases>
+</component>

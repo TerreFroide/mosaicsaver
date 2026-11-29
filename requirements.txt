@@ -1,0 +1,6 @@
+pygame-ce>=2.5
+numpy
+Pillow
+scipy          # optionnel (recherche plus rapide)
+PySide6-Essentials  # interface de configuration (ou PyQt6 fourni par la distribution)
+# pi-heif      # optionnel : photos HEIC (préférer pi-heif à pillow-heif : pas de code GPL)

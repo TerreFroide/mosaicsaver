@@ -1,0 +1,7 @@
+# Dépendances de la construction AppImage (linux/build-appimage.sh) ; Qt est ajouté par le script
+pygame-ce>=2.5
+numpy
+Pillow
+scipy
+pi-heif
+pyinstaller>=6.10

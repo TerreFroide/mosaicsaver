@@ -1,0 +1,10 @@
+# Modèle : remplacer @INSTALL_DIR@ par le dossier du projet (ou utiliser
+# Outils → Ajouter au menu des applications dans la configuration).
+[Desktop Entry]
+Type=Application
+Name=Mosaic Saver
+Comment=Configurer l'économiseur d'écran photomosaïque
+Exec='@INSTALL_DIR@/mosaicsaver.sh' config
+Icon=@INSTALL_DIR@/icon.png
+Categories=Settings;DesktopSettings;Graphics;
+Terminal=false

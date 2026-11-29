@@ -1,0 +1,8 @@
+.venv/
+.venv-build/
+.venv-win/
+build/
+dist/
+__pycache__/
+*.pyc
+build-appimage.log
