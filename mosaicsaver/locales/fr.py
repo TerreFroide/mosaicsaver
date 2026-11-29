@@ -236,6 +236,12 @@ STRINGS = {
     "idx.locked": "Une indexation est déjà en cours.",
     "idx.scanning": "Exploration de {n} répertoire(s)…",
     "idx.found": "{found} images trouvées, {todo} à analyser, {removed} supprimée(s).",
+    "idx.scan_progress": "Recherche des images… {n} trouvée(s)",
+    "idx.progress": "{done} / {total} images analysées",
+    "idx.eta_wait": "estimation du temps restant…",
+    "idx.eta_soon": "moins d'une minute restante",
+    "idx.eta_min": "environ {n} min restante(s)",
+    "idx.eta_hours": "environ {h} h {m} restantes",
     "idx.errors": "{n} erreur(s).",
     "idx.done": "Index à jour en {t} s ({path}).",
 

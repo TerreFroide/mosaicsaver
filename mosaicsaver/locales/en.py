@@ -226,6 +226,12 @@ STRINGS = {
     "idx.locked": "Indexing is already running.",
     "idx.scanning": "Scanning {n} folder(s)…",
     "idx.found": "{found} images found, {todo} to analyze, {removed} removed.",
+    "idx.scan_progress": "Looking for images… {n} found",
+    "idx.progress": "{done} / {total} images analyzed",
+    "idx.eta_wait": "estimating time remaining…",
+    "idx.eta_soon": "less than a minute remaining",
+    "idx.eta_min": "about {n} min remaining",
+    "idx.eta_hours": "about {h} h {m} min remaining",
     "idx.errors": "{n} error(s).",
     "idx.done": "Index up to date in {t} s ({path}).",
 

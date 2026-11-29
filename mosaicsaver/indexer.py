@@ -37,9 +37,24 @@ def detect_aspect(cfg):
         return 16 / 9
 
 
-def scan(cfg):
+class Throttle:
+    """Laisse passer un appel au plus toutes les `period` secondes (ou si `force`)."""
+
+    def __init__(self, fn, period=0.5):
+        self.fn, self.period, self.last = fn, period, 0.0
+
+    def __call__(self, *args, force=False):
+        now = time.monotonic()
+        if self.fn and (force or now - self.last >= self.period):
+            self.last = now
+            self.fn(*args)
+
+
+def scan(cfg, tick=None):
+    """Images des répertoires configurés. `tick(n)` : nombre trouvé jusqu'ici."""
     exts = {e.lower() for e in cfg["extensions"]}
     found = {}
+    tick = Throttle(tick)
     for root in cfg["directories"]:
         if not os.path.isdir(root):
             print("  ! " + tr("idx.missing_dir", d=root), file=sys.stderr)
@@ -56,6 +71,8 @@ def scan(cfg):
                         continue
                     if st.st_size > 0:
                         found[p] = (st.st_mtime, st.st_size)
+                        tick(len(found))
+    tick(len(found), force=True)
     return found
 
 
@@ -119,12 +136,26 @@ def index_age_hours():
 
 def run_index(cfg, force=False, quiet=False, log=None, progress=None):
     """Met à jour la base. `log(str)` et `progress(done, total)` sont optionnels
-    (par défaut : affichage console)."""
+    (par défaut : affichage console). Pendant l'exploration des répertoires,
+    `total` vaut 0 et `done` est le nombre d'images trouvées jusqu'ici."""
+    console = log is None and not quiet
     if log is None:
         log = (lambda *a: None) if quiet else print
     if progress is None and not quiet:
+        open_line = [False]   # une ligne de progression attend son retour à la ligne
+
         def progress(done, total):
-            print(f"\r  {done}/{total}", end="\n" if done == total else "", flush=True)
+            text = f"{done}/{total}" if total else tr("idx.scan_progress", n=done)
+            end = "\n" if total and done == total else ""
+            print("\r  " + text, end=end, flush=True)
+            open_line[0] = not end
+
+        if console:
+            def log(msg):
+                if open_line[0]:
+                    print()
+                    open_line[0] = False
+                print(msg)
     with IndexLock() as ok:
         if not ok:
             log(tr("idx.locked"))
@@ -141,7 +172,7 @@ def _run_index(cfg, force, log, progress):
         force = True  # le format d'écran a changé : recalcul des moyennes
     t0 = time.time()
     log(tr("idx.scanning", n=len(cfg["directories"])))
-    files = scan(cfg)
+    files = scan(cfg, tick=(lambda n: progress(n, 0)) if progress else None)
     known = db.file_states()
     removed = [p for p in known if p not in files]
     for p in removed:
@@ -158,6 +189,8 @@ def _run_index(cfg, force, log, progress):
         jobs = [(p, m, s, thumb_path_for(p), ts, aspect) for p, m, s in todo]
         workers = cfg["index"]["workers"] or os.cpu_count() or 2
         batch, errors, done = [], 0, 0
+        report = Throttle(progress)
+        report(0, len(jobs), force=True)
         with ProcessPoolExecutor(max_workers=workers) as ex:
             for row, err in ex.map(_process, jobs, chunksize=4):
                 done += 1
@@ -169,8 +202,7 @@ def _run_index(cfg, force, log, progress):
                 if len(batch) >= 200:
                     db.upsert_many(batch)
                     batch.clear()
-                if progress and (done % 50 == 0 or done == len(jobs)):
-                    progress(done, len(jobs))
+                report(done, len(jobs), force=done == len(jobs))
         db.upsert_many(batch)
         log(tr("idx.errors", n=errors))
     missing = db.missing_detail()

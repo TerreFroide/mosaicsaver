@@ -271,6 +271,7 @@ class ConfigWindow(QMainWindow):
         self.dirty = False
         self.loading = False
         self.worker = None
+        self.eta_start = None   # (instant, nombre traité) du premier résultat d'indexation
         self.hover = HelpHover(self)
         if ICON.exists():
             self.setWindowIcon(QIcon(str(ICON)))
@@ -450,6 +451,9 @@ class ConfigWindow(QMainWindow):
         self.index_buttons = (b1, b2)
         self.progress = QProgressBar()
         self.progress.setVisible(False)
+        self.progress.setTextVisible(False)   # le détail est dans progress_label
+        self.progress_label = QLabel()
+        self.progress_label.setVisible(False)
         self.log = QPlainTextEdit()
         self.log.setReadOnly(True)
         self.log.setMaximumHeight(110)
@@ -461,6 +465,7 @@ class ConfigWindow(QMainWindow):
         lay = QVBoxLayout(box)
         lay.addLayout(row)
         lay.addWidget(self.progress)
+        lay.addWidget(self.progress_label)
         lay.addWidget(self.log)
         return box
 
@@ -716,6 +721,9 @@ class ConfigWindow(QMainWindow):
         self.log.setVisible(True)
         self.progress.setVisible(True)
         self.progress.setRange(0, 0)
+        self.progress_label.setText(tr("idx.scan_progress", n=0))
+        self.progress_label.setVisible(True)
+        self.eta_start = None
         for b in self.index_buttons:
             b.setEnabled(False)
         self.worker = IndexWorker(copy.deepcopy(self.cfg), force)
@@ -725,13 +733,38 @@ class ConfigWindow(QMainWindow):
         self.worker.start()
 
     def index_progress(self, done, total):
+        if not total:   # exploration des répertoires : total encore inconnu
+            self.progress.setRange(0, 0)
+            self.progress_label.setText(tr("idx.scan_progress", n=done))
+            return
         self.progress.setRange(0, total)
         self.progress.setValue(done)
+        now = time.monotonic()
+        if self.eta_start is None and done:   # mesure après le démarrage des processus
+            self.eta_start = (now, done)
+        self.progress_label.setText(tr("idx.progress", done=done, total=total)
+                                    + " — " + self.eta_text(now, done, total))
+
+    def eta_text(self, now, done, total):
+        """Temps restant, d'après la vitesse moyenne depuis le premier résultat."""
+        if self.eta_start is None:
+            return tr("idx.eta_wait")
+        t0, d0 = self.eta_start
+        if now - t0 < 3 or done <= d0:
+            return tr("idx.eta_wait")
+        left = (total - done) * (now - t0) / (done - d0)
+        if left < 60:
+            return tr("idx.eta_soon")
+        minutes = round(left / 60)
+        if minutes < 60:
+            return tr("idx.eta_min", n=minutes)
+        return tr("idx.eta_hours", h=minutes // 60, m=f"{minutes % 60:02d}")
 
     def index_done(self):
         ok = self.worker.ok
         self.worker = None
         self.progress.setVisible(False)
+        self.progress_label.setVisible(False)
         for b in self.index_buttons:
             b.setEnabled(True)
         self.refresh_db_status()
