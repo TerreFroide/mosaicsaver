@@ -30,7 +30,7 @@ SCHEMA = "1.10.0"
 
 
 def current_version():
-    return re.search(r'__version__ = "(.+)"', (ROOT / "mosaicsaver/__init__.py").read_text()).group(1)
+    return re.search(r'__version__ = "(.+)"', (ROOT / "mosaicsaver/__init__.py").read_text(encoding="utf-8")).group(1)
 
 
 def sub(path, pattern, repl, count=1):
@@ -39,8 +39,9 @@ def sub(path, pattern, repl, count=1):
     s2, n = re.subn(pattern, repl, s, count=count)
     if n == 0:
         sys.exit(f"{path}: motif introuvable : {pattern}")
-    # installer.iss reste en UTF-8 avec BOM (exigé par Inno Setup pour les accents)
-    p.write_text(s2, encoding="utf-8-sig" if path.endswith(".iss") else "utf-8")
+    # installer.iss reste en UTF-8 avec BOM (exigé par Inno Setup pour les accents) ;
+    # newline="\n" : garder les fins de ligne LF du dépôt, même sous Windows
+    p.write_text(s2, encoding="utf-8-sig" if path.endswith(".iss") else "utf-8", newline="\n")
 
 
 def set_version(v):
@@ -54,7 +55,7 @@ def set_version(v):
     sub("windows/version_info.txt", r"'(File|Product)Version', '[^']*'", rf"'\1Version', '{v}'", 2)
     today = datetime.date.today().isoformat()
     meta = ROOT / "linux/mosaicsaver.metainfo.xml"
-    if f'version="{v}"' not in meta.read_text():
+    if f'version="{v}"' not in meta.read_text(encoding="utf-8"):
         sub("linux/mosaicsaver.metainfo.xml", r"<releases>\n",
             f'<releases>\n    <release version="{v}" date="{today}"/>\n')
     print(f"Version {v}. Ensuite : git commit -am 'Version {v}' && git tag v{v} && git push --tags")
@@ -162,7 +163,7 @@ ManifestVersion: {SCHEMA}
 """,
     }
     for name, text in files.items():
-        (d / name).write_text(text, encoding="utf-8")
+        (d / name).write_text(text, encoding="utf-8", newline="\n")
     print(f"winget : {d}")
 
 
@@ -170,7 +171,7 @@ def appimagehub(repo, out):
     d = out / "appimagehub" / "data"
     d.mkdir(parents=True, exist_ok=True)
     # format AppImageHub : un fichier par application, contenant l'adresse du dépôt GitHub
-    (d / "MosaicSaver").write_text(f"https://github.com/{repo}\n", encoding="utf-8")
+    (d / "MosaicSaver").write_text(f"https://github.com/{repo}\n", encoding="utf-8", newline="\n")
     print(f"AppImageHub : {d / 'MosaicSaver'}")
 
 
