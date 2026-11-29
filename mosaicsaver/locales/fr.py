@@ -188,8 +188,6 @@ STRINGS = {
     "auto.state_stopped": "activé mais arrêté",
     "auto.state_disabled": "désactivé",
     'auto.no_swayidle': "<span style='color:#c00'>L'inactivité ne peut pas être détectée dans cette session.</span> Installer swayidle peut aider : <code>{cmd}</code>.",
-    "auto.mac": ("Sur macOS, choisissez l'économiseur dans <i>Réglages Système → "
-                 "Économiseur d'écran</i>."),
     "win.info": ("Windows lance lui-même l'écran de veille après le délai d'inactivité "
                  "(<i>Paramètres → Personnalisation → Écran de verrouillage → Écran de "
                  "veille</i>)."),

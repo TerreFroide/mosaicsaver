@@ -143,7 +143,6 @@ STRINGS = {
     "auto.state_stopped": "已启用但已停止",
     "auto.state_disabled": "已禁用",
     'auto.no_swayidle': "<span style='color:#c00'>无法在此会话中检测空闲状态。</span>安装 swayidle 可能有帮助：<code>{cmd}</code>。",
-    "auto.mac": "在 macOS 上，请在<i>系统设置 → 屏幕保护程序</i>中选择。",
     "win.info": "Windows 会在空闲时间到后自行启动屏幕保护程序（<i>设置 → 个性化 → 锁屏界面 → 屏幕保护程序</i>）。",
     "win.set_saver": "设为屏幕保护程序",
     "win.open_settings": "Windows 屏幕保护程序设置…",

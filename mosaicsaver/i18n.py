@@ -5,7 +5,6 @@ dans la configuration. Pour ajouter une langue : copier locales/en.py en
 locales/<code>.py, traduire, puis l'ajouter à CATALOGS ci-dessous."""
 import locale
 import os
-import subprocess
 import sys
 
 from .locales import ar, bn, en, es, fr, hi, pt, ru, ur, zh
@@ -37,13 +36,6 @@ def detect():
             if v and v not in ("C", "POSIX", "C.UTF-8"):
                 code = v.split(":")[0]
                 break
-    if not code and sys.platform == "darwin":
-        try:
-            out = subprocess.run(["defaults", "read", "-g", "AppleLanguages"],
-                                 capture_output=True, text=True, timeout=3).stdout
-            code = out.strip("()\n ").split(",")[0].strip(' "\n')
-        except Exception:
-            pass
     code = code[:2].lower()
     return code if code in CATALOGS else FALLBACK
 

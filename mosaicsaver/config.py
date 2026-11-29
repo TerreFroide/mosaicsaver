@@ -13,16 +13,12 @@ APP = "mosaicsaver"
 def config_dir() -> Path:
     if sys.platform == "win32":
         return Path(os.environ.get("APPDATA", Path.home())) / APP
-    if sys.platform == "darwin":
-        return Path.home() / "Library" / "Application Support" / APP
     return Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")) / APP
 
 
 def cache_dir() -> Path:
     if sys.platform == "win32":
         return Path(os.environ.get("LOCALAPPDATA", Path.home())) / APP
-    if sys.platform == "darwin":
-        return Path.home() / "Library" / "Caches" / APP
     return Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / APP
 
 

@@ -177,7 +177,6 @@ STRINGS = {
     "auto.state_stopped": "ativado mas parado",
     "auto.state_disabled": "desativado",
     'auto.no_swayidle': "<span style='color:#c00'>Não é possível detectar a inatividade nesta sessão.</span> Instalar o swayidle pode ajudar: <code>{cmd}</code>.",
-    "auto.mac": "No macOS, escolha o protetor em <i>Ajustes do Sistema → Protetor de Tela</i>.",
     "win.info": ("O Windows inicia a proteção de tela sozinho após o tempo de inatividade "
                  "(<i>Configurações → Personalização → Tela de bloqueio → Proteção de tela</i>)."),
     "win.set_saver": "Definir como proteção de tela",

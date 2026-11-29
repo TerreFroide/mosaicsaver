@@ -106,9 +106,8 @@ def main(argv=None):
             if sys.platform == "win32":
                 os.startfile(path)
             else:
-                opener = "open" if sys.platform == "darwin" else "xdg-open"
-                if shutil.which(opener):
-                    subprocess.Popen([opener, str(path)])
+                if shutil.which("xdg-open"):
+                    subprocess.Popen(["xdg-open", str(path)])
             return
         sys.exit(gui_main(path))
     elif args.cmd == "daemon":

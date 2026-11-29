@@ -758,7 +758,6 @@ class ConfigWindow(QMainWindow):
             self.win_set.setEnabled(bool(winsaver.scr_path()))
             return
         if not IS_LINUX:
-            self.auto_label.setText(tr("auto.mac"))
             return
         can = idle.available()
         enabled = self.autostart_enabled()

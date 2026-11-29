@@ -181,7 +181,6 @@ STRINGS = {
     "auto.state_stopped": "enabled but stopped",
     "auto.state_disabled": "disabled",
     'auto.no_swayidle': "<span style='color:#c00'>Inactivity cannot be detected in this session.</span> Installing swayidle may help: <code>{cmd}</code>.",
-    "auto.mac": "On macOS, choose the screen saver in <i>System Settings → Screen Saver</i>.",
     "win.info": ("Windows starts the screen saver itself after the idle delay "
                  "(<i>Settings → Personalization → Lock screen → Screen saver</i>)."),
     "win.set_saver": "Set as screen saver",

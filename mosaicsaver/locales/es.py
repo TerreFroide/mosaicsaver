@@ -178,7 +178,6 @@ STRINGS = {
     "auto.state_stopped": "activado pero detenido",
     "auto.state_disabled": "desactivado",
     'auto.no_swayidle': "<span style='color:#c00'>No se puede detectar la inactividad en esta sesión.</span> Instalar swayidle puede ayudar: <code>{cmd}</code>.",
-    "auto.mac": ("En macOS, elija el salvapantallas en <i>Ajustes del Sistema → Salvapantallas</i>."),
     "win.info": ("Windows inicia el protector de pantalla por sí mismo tras el tiempo de "
                  "inactividad (<i>Configuración → Personalización → Pantalla de bloqueo → "
                  "Protector de pantalla</i>)."),
