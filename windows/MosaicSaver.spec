@@ -24,7 +24,8 @@ exe = EXE(
     exclude_binaries=True,
     name="MosaicSaver",
     console=False,                      # pas de fenêtre console
+    upx=False,                          # UPX corrompt des DLL (scipy, Qt)
     icon=str(root / "icon.ico"),
     version=str(root / "windows" / "version_info.txt") if sys.platform == "win32" else None,
 )
-coll = COLLECT(exe, a.binaries, a.datas, name="MosaicSaver")
+coll = COLLECT(exe, a.binaries, a.datas, upx=False, name="MosaicSaver")

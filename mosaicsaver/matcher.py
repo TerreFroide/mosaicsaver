@@ -12,8 +12,12 @@ from .colors import srgb_to_lab
 
 try:
     from scipy.spatial import cKDTree
-except ImportError:
+    SCIPY_ERROR = None
+except ImportError as e:   # repli bien plus lent : à signaler
     cKDTree = None
+    SCIPY_ERROR = e
+    import sys
+    print(f"scipy indisponible ({e}) : recherche lente par force brute", file=sys.stderr)
 
 
 class Matcher:

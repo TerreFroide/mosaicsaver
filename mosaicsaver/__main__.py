@@ -38,6 +38,37 @@ def daemon(cfg, args):
         subprocess.run([prog, *a], cwd=str(C.work_dir()))
 
 
+def selftest():
+    """Vérifie que les composants indispensables se chargent (utilisé par la CI). -> code retour."""
+    import importlib
+    if sys.stdout is None:   # exécutable Windows sans console : résultat dans un fichier
+        sys.stdout = open("selftest.txt", "w", encoding="utf-8")
+    ok = True
+    checks = [("numpy", True), ("PIL", True), ("pygame", True), ("scipy.spatial", True),
+              ("pi_heif", False)]
+    for name, required in checks:
+        try:
+            m = importlib.import_module(name)
+            print(f"ok   {name} {getattr(m, '__version__', '')}")
+        except Exception as e:
+            print(f"{'FAIL' if required else 'warn'} {name}: {e}")
+            ok = ok and not required
+    from .matcher import Matcher
+    import numpy as np
+    m = Matcher(np.random.default_rng(0).random((5000, 3)) * 255)
+    print(("ok  " if m.tree is not None else "FAIL") + " kd-tree")
+    ok = ok and m.tree is not None
+    try:
+        from . import gui  # noqa: F401  (liaison Qt)
+        print("ok   Qt", gui.QtCore.qVersion())
+    except Exception as e:
+        print(f"FAIL Qt: {e}")
+        ok = False
+    print("selftest", "OK" if ok else "FAILED")
+    sys.stdout.flush()
+    return 0 if ok else 1
+
+
 def windows_args(argv):
     """Traduit les arguments Windows (/s, /c:1234, /p 1234...) en sous-commandes."""
     if not argv:
@@ -80,10 +111,13 @@ def main(argv=None):
     p = sub.add_parser("daemon", help=tr("cli.daemon"))
     p.add_argument("--idle", type=float, help=tr("cli.idle"))
     sub.add_parser("noop")
+    sub.add_parser("selftest")
     args = ap.parse_args(argv)
 
     if args.cmd == "noop":
         return
+    if args.cmd == "selftest":
+        sys.exit(selftest())
     if args.cmd == "index":
         from .indexer import run_index
         run_index(cfg, force=args.force)

@@ -24,5 +24,7 @@ a = Analysis(
     noarchive=False,
 )
 pyz = PYZ(a.pure)
-exe = EXE(pyz, a.scripts, [], exclude_binaries=True, name="MosaicSaver", console=True, strip=True)
-coll = COLLECT(exe, a.binaries, a.datas, strip=True, name="MosaicSaver")
+# ni strip ni UPX : ils corrompent les bibliothèques des roues manylinux (scipy, numpy…)
+exe = EXE(pyz, a.scripts, [], exclude_binaries=True, name="MosaicSaver", console=True,
+          strip=False, upx=False)
+coll = COLLECT(exe, a.binaries, a.datas, strip=False, upx=False, name="MosaicSaver")
