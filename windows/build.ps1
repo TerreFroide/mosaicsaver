@@ -32,6 +32,7 @@ $iscc = @("${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe",
 if ($iscc) {
     Write-Host "== Installateur (Inno Setup)"
     & $iscc windows\installer.iss
+    if ($LASTEXITCODE -ne 0) { throw "Inno Setup a échoué" }
     Write-Host "== OK : dist\MosaicSaver-Setup-*.exe"
 } else {
     Write-Host "Inno Setup introuvable : installateur non créé (winget install JRSoftware.InnoSetup)."
