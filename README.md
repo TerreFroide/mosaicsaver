@@ -6,6 +6,10 @@ Un économiseur d'écran à zoom infini en photomosaïque, fait avec vos propres
 
 Linux et Windows 10 / 11 · interface en 10 langues · multi-écran · gratuit pour un usage non commercial.
 
+![Une photo d'arbres en automne, recomposée avec des centaines d'autres photos](docs/screenshot-1.jpg)
+![Plus près : chaque case est une photo de couleur proche](docs/screenshot-2.jpg)
+![La fenêtre de configuration](docs/screenshot-3.png)
+
 ## Installation
 
 Python, les bibliothèques et l'interface sont inclus : il n'y a rien d'autre à installer. Les fichiers se téléchargent sur la page [*Releases*](https://github.com/TerreFroide/mosaicsaver/releases).

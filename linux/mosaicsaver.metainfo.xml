@@ -43,13 +43,23 @@
     <keyword>photo mosaic</keyword>
     <keyword>zoom</keyword>
   </keywords>
-  <!-- Captures : ajouter docs/screenshot-1.png au dépôt (avec des photos publiables), puis
   <screenshots>
     <screenshot type="default">
-      <image>https://raw.githubusercontent.com/@GITHUB_REPO@/main/docs/screenshot-1.png</image>
+      <caption>A photo rebuilt from hundreds of other photos</caption>
+      <caption xml:lang="fr">Une photo recomposée avec des centaines d'autres photos</caption>
+      <image>https://raw.githubusercontent.com/@GITHUB_REPO@/main/docs/screenshot-1.jpg</image>
+    </screenshot>
+    <screenshot>
+      <caption>Closer: each cell is a photo with a matching color</caption>
+      <caption xml:lang="fr">Plus près : chaque case est une photo de couleur proche</caption>
+      <image>https://raw.githubusercontent.com/@GITHUB_REPO@/main/docs/screenshot-2.jpg</image>
+    </screenshot>
+    <screenshot>
+      <caption>The settings window</caption>
+      <caption xml:lang="fr">La fenêtre de configuration</caption>
+      <image>https://raw.githubusercontent.com/@GITHUB_REPO@/main/docs/screenshot-3.png</image>
     </screenshot>
   </screenshots>
-  -->
   <content_rating type="oars-1.1"/>
   <releases>
     <release version="0.1.2" date="2026-11-30"/>

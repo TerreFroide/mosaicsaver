@@ -6,6 +6,10 @@ A screen saver with an infinite photo-mosaic zoom, made from your own photos. A 
 
 Linux and Windows 10 / 11 · interface in 10 languages · multi-monitor · free for non-commercial use.
 
+![A photo of autumn trees, rebuilt from hundreds of other photos](docs/screenshot-1.jpg)
+![Closer: each cell is a photo with a matching color](docs/screenshot-2.jpg)
+![The settings window](docs/screenshot-3.png)
+
 ## Installation
 
 Python, the libraries and the interface are included: there is nothing else to install. Download the files from the [*Releases*](https://github.com/TerreFroide/mosaicsaver/releases) page.

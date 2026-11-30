@@ -97,7 +97,9 @@ def _readme():
     for name in names:
         p = ROOT / name
         if p.exists():
-            return p.read_text(encoding="utf-8")
+            # captures d'écran du dépôt (docs/) : absentes de l'application installée
+            return "\n".join(line for line in p.read_text(encoding="utf-8").splitlines()
+                             if not line.startswith("!["))
     return ""
 
 
