@@ -38,7 +38,10 @@ HERE="$(dirname "$(readlink -f "$0")")"
 exec "$HERE/usr/lib/mosaicsaver/MosaicSaver" "$@"
 RUN
 chmod +x "$APPDIR/AppRun"
-cat > "$APPDIR/mosaicsaver.desktop" <<'DESK'
+# identifiant AppStream (nom inversé, en minuscules) : nomme le .desktop et la fiche
+APP_ID="io.github.terrefroide.mosaicsaver"
+mkdir -p "$APPDIR/usr/share/applications"
+cat > "$APPDIR/usr/share/applications/$APP_ID.desktop" <<'DESK'
 [Desktop Entry]
 Type=Application
 Name=Mosaic Saver
@@ -49,11 +52,12 @@ Icon=mosaicsaver
 Categories=Settings;DesktopSettings;Graphics;
 Terminal=false
 DESK
+ln -s "usr/share/applications/$APP_ID.desktop" "$APPDIR/$APP_ID.desktop"
 
 # fiche AppStream (GITHUB_REPOSITORY est fourni par GitHub Actions)
 mkdir -p "$APPDIR/usr/share/metainfo"
 sed "s|@GITHUB_REPO@|${GITHUB_REPOSITORY:-@GITHUB_REPO@}|g" linux/mosaicsaver.metainfo.xml \
-    > "$APPDIR/usr/share/metainfo/mosaicsaver.appdata.xml"
+    > "$APPDIR/usr/share/metainfo/$APP_ID.appdata.xml"
 
 echo "== appimagetool"
 TOOL="$ROOT/build/tools/appimagetool-$ARCH.AppImage"

@@ -3,13 +3,13 @@
 <!-- Fiche AppStream : lue par AppImageHub, les logithèques (Discover, GNOME Logiciels) et Flathub.
      @GITHUB_REPO@ est remplacé par packaging/prepare_release.py (ex. utilisateur/mosaicsaver). -->
 <component type="desktop-application">
-  <id>mosaicsaver</id>
+  <id>io.github.terrefroide.mosaicsaver</id>
   <name>Mosaic Saver</name>
   <summary>Infinite photo-mosaic zoom screen saver</summary>
   <summary xml:lang="fr">Économiseur d'écran : zoom infini en photomosaïque</summary>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>LicenseRef-proprietary=https://polyformproject.org/licenses/noncommercial/1.0.0/</project_license>
-  <developer id="mosaicsaver">
+  <developer id="io.github.terrefroide">
     <name>Denis Grenier &amp; Claude AI (Anthropic)</name>
   </developer>
   <description>
@@ -30,7 +30,7 @@
     </p>
     <p>Free for non-commercial use and for charitable organizations (PolyForm Noncommercial 1.0.0).</p>
   </description>
-  <launchable type="desktop-id">mosaicsaver.desktop</launchable>
+  <launchable type="desktop-id">io.github.terrefroide.mosaicsaver.desktop</launchable>
   <url type="homepage">https://github.com/@GITHUB_REPO@</url>
   <url type="bugtracker">https://github.com/@GITHUB_REPO@/issues</url>
   <categories>
