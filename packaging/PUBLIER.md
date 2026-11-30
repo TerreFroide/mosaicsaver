@@ -64,9 +64,7 @@ Pour les versions suivantes, il suffit de refaire les étapes 2 à 4 avec le nou
 
 Les versions suivantes sont détectées automatiquement : il n'y a rien à refaire.
 
-Pour une belle fiche, on peut ajouter des captures d'écran :
-1. Déposez dans le dépôt `docs/screenshot-1.png`, réalisé avec des photos **publiables** (pas de photos privées).
-2. Décommentez le bloc `<screenshots>` de `linux/mosaicsaver.metainfo.xml`, puis publiez une nouvelle version.
+La fiche reprend les captures d'écran déclarées dans `linux/mosaicsaver.metainfo.xml` (fichiers `docs/screenshot-*`, depuis la version 0.2.0). Pour les changer, remplacez ces fichiers par des images réalisées avec des photos **publiables** (ni visage reconnaissable ni texte privé lisible), puis publiez une nouvelle version.
 
 ## 6. Autres vitrines (facultatif)
 

@@ -26,7 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PKG_ID = "DenisGrenier.MosaicSaver"
 INNO_APPID = "{6F3B2C1E-8A4D-4E5B-9C7A-2D1E0F4B5A69}"
-SCHEMA = "1.10.0"
+SCHEMA = "1.28.0"
 
 
 def current_version():
