@@ -32,10 +32,20 @@ It then analyzes the photos and opens a preview. On Linux, it also adds Mosaic S
 The settings window opens from the applications menu or the Start menu. Its tabs are: Images, Display, Mosaic, Colors, Indexing, Startup and About.
 - **Help**: hovering over an option shows its explanation in the bottom panel. **F1** opens this guide, the option reference and the license.
 - **Preview (F5)**: tries the displayed settings in a window. In the preview, *Space* zooms right away and *Esc* closes it.
-- **Index now**: updates the image database. Only new photos are analyzed.
+- **Index now**: updates the image database right away (see *Database updates* below).
 - **Startup**: turns the automatic start on or off.
 
 The larger the photo collection (tens of thousands of photos), the more beautiful the mosaics. Subfolders are included, and JPEG, PNG, WebP, BMP, TIFF, GIF and HEIC files are supported.
+
+### Database updates
+
+There is nothing to do by hand: the database updates itself, and only for what has changed.
+- **Automatically**: when the screen saver starts, if the database is older than 24 hours (*Automatic update* option, `index.auto_hours`; 0 = never), it is updated in the background at low priority. New photos appear the next time the screen saver starts.
+- **Incrementally**: folders are scanned quickly, then only new or modified photos (different date or size) are analyzed. Deleted photos are removed from the database along with their thumbnails.
+- **Index now** runs the same update right away, for example after adding photos.
+- **Re-analyze all** is only useful after changing the thumbnail size, or if the database seems damaged. The text under the bar shows the progress and the time remaining.
+
+**Changing screens**: each photo's average color is computed over the part that is visible at the primary screen's aspect ratio (16:9, 16:10…). If this ratio changes, for example with a new monitor, the next update (automatic or *Index now*) detects it and re-analyzes the whole database by itself. A new resolution with the same ratio (1920×1080 → 2560×1440) needs nothing. The ratio can also be fixed with the *Screen aspect ratio* option (`index.aspect`, for example `16:9`) instead of `auto`.
 
 Settings are stored in a text file, `config.toml`, which can be edited by hand:
 - Linux: `~/.config/mosaicsaver/`;
@@ -57,7 +67,7 @@ The image database and thumbnails are stored in another folder:
 
 Nothing starts while a video is playing, and the desktop's screen lock and sleep work normally.
 
-In both cases, the database is updated in the background at low priority when it is older than `index.auto_hours` hours.
+In both cases, the database is updated in the background at low priority when it is older than `index.auto_hours` hours (24 by default; see *Database updates*).
 
 ## How it works
 

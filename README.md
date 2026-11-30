@@ -32,10 +32,20 @@ Il analyse ensuite les photos et ouvre un aperçu. Sous Linux, il ajoute aussi M
 La fenêtre de configuration s'ouvre depuis le menu des applications ou le menu Démarrer. Ses onglets sont : Images, Affichage, Mosaïque, Couleurs, Indexation, Démarrage et À propos.
 - **Aide** : survoler une option affiche son explication dans le panneau du bas. **F1** ouvre ce guide, la référence des options et la licence.
 - **Aperçu (F5)** : essaie les réglages affichés dans une fenêtre. Dans l'aperçu, *Espace* zoome tout de suite et *Échap* ferme.
-- **Indexer maintenant** : met à jour la base d'images. Seules les nouvelles photos sont analysées.
+- **Indexer maintenant** : met à jour la base d'images tout de suite (voir *Mise à jour de la base* ci-dessous).
 - **Démarrage** : active ou désactive le lancement automatique.
 
 Les plus grosses bases (plusieurs dizaines de milliers de photos) donnent les plus belles mosaïques. Les sous-dossiers sont inclus, et les formats JPEG, PNG, WebP, BMP, TIFF, GIF et HEIC sont reconnus.
+
+### Mise à jour de la base
+
+Rien n'est à faire à la main : la base se met à jour toute seule, et seulement pour ce qui a changé.
+- **Automatiquement** : au démarrage de l'économiseur, si la base a plus de 24 heures (option *Mise à jour automatique*, `index.auto_hours` ; 0 = jamais), elle est mise à jour en arrière-plan, en priorité basse. Les nouvelles photos apparaissent au démarrage suivant de l'économiseur.
+- **De façon incrémentale** : les dossiers sont parcourus rapidement, puis seules les photos nouvelles ou modifiées (date ou taille différente) sont analysées. Les photos supprimées sont retirées de la base avec leurs vignettes.
+- **Indexer maintenant** fait la même mise à jour tout de suite, par exemple après avoir ajouté des photos.
+- **Tout réanalyser** n'est utile qu'après avoir changé la taille des vignettes, ou si la base semble abîmée. Le texte sous la barre indique l'avancement et le temps restant.
+
+**Changement d'écran** : la couleur moyenne de chaque photo est calculée sur la partie visible au format de l'écran principal (16:9, 16:10…). Si ce format change, par exemple avec un nouvel écran, la mise à jour suivante (automatique ou *Indexer maintenant*) le détecte et réanalyse toute la base d'elle-même. Un changement de définition au même format (1920×1080 → 2560×1440) ne demande rien. On peut aussi fixer le format avec l'option *Format de l'écran* (`index.aspect`, par exemple `16:9`) au lieu de `auto`.
 
 Les réglages sont dans un fichier texte `config.toml`, modifiable à la main :
 - Linux : `~/.config/mosaicsaver/` ;
@@ -57,7 +67,7 @@ La base d'images et les vignettes sont dans un autre dossier :
 
 Rien ne se lance pendant une vidéo, et le verrouillage et la mise en veille du bureau fonctionnent normalement.
 
-Dans les deux cas, la base est mise à jour en arrière-plan, en priorité basse, quand elle a plus de `index.auto_hours` heures.
+Dans les deux cas, la base est mise à jour en arrière-plan, en priorité basse, quand elle a plus de `index.auto_hours` heures (24 par défaut ; voir *Mise à jour de la base*).
 
 ## Fonctionnement
 
