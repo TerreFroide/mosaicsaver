@@ -689,7 +689,19 @@ class Saver:
             if self.duration and time.monotonic() - self.started > self.duration:
                 break
             pygame.time.wait(30)
+        else:
+            self.user_exit()
         pygame.quit()
+
+    def user_exit(self):
+        """Sortie demandée par l'utilisateur (clavier, souris…). Linux, plein écran :
+        verrouillage de la session si l'option est active. La mosaïque reste affichée
+        jusqu'à l'apparition de l'écran de verrouillage : le bureau n'est jamais visible."""
+        if (self.windowed or not sys.platform.startswith("linux")
+                or not self.cfg.get("daemon", {}).get("lock_on_exit")):
+            return
+        from .lock import lock_session
+        lock_session()
 
     def run(self):
         fps = float(self.d["fps"])
@@ -769,4 +781,6 @@ class Saver:
             frame_no += 1
             if self.duration and now >= self.duration:
                 break
+        else:
+            self.user_exit()
         pygame.quit()

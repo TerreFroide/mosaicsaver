@@ -80,6 +80,7 @@ TABS = [
     ]),
     ("startup", [
         Opt("daemon", "idle_minutes", "float", 0.5, 240, 0.5, unit="unit.min"),
+        Opt("daemon", "lock_on_exit", "bool"),
     ]),
 ]
 

@@ -134,6 +134,8 @@ STRINGS = {
         "start). 0 = never."),
     "opt.daemon.idle_minutes.label": "Idle delay",
     'opt.daemon.idle_minutes.help': 'Time without keyboard/mouse activity before the screen saver starts. Linux: detected by Mosaic Saver itself. Windows: applied to the Windows screen saver timeout when Mosaic Saver is the active screen saver.',
+    "opt.daemon.lock_on_exit.label": "Lock on exit",
+    "opt.daemon.lock_on_exit.help": 'When the screen saver ends (mouse, keyboard), the session is locked: the password is asked by the system\'s usual lock screen. Linux: the mosaic stays on screen until the lock screen appears. Windows: sets the "On resume, display logon screen" box.',
 
     # --- Interface
     "gui.title": "{app} — Settings",

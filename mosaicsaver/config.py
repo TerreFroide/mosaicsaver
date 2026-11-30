@@ -10,6 +10,21 @@ from pathlib import Path
 APP = "mosaicsaver"
 
 
+def system_env():
+    """Environnement pour lancer un programme du système. Dans la version empaquetée
+    (PyInstaller, AppImage), LD_LIBRARY_PATH désigne les bibliothèques embarquées :
+    des outils comme gdbus les chargeraient au lieu de celles du système et
+    échoueraient (« undefined symbol »). On rétablit la valeur d'origine."""
+    env = dict(os.environ)
+    if getattr(sys, "frozen", False) and sys.platform.startswith("linux"):
+        orig = env.pop("LD_LIBRARY_PATH_ORIG", None)
+        if orig:
+            env["LD_LIBRARY_PATH"] = orig
+        else:
+            env.pop("LD_LIBRARY_PATH", None)
+    return env
+
+
 def config_dir() -> Path:
     if sys.platform == "win32":
         return Path(os.environ.get("APPDATA", Path.home())) / APP
@@ -118,6 +133,7 @@ DEFAULTS = {
     },
     "daemon": {
         "idle_minutes": 10,
+        "lock_on_exit": False,   # verrouiller la session à la sortie de l'économiseur
     },
 }
 
@@ -143,6 +159,7 @@ correction = 0.85       # 0 = jamais retoucher, 1 = retouche complète
 
 [daemon]
 idle_minutes = 10
+lock_on_exit = false    # verrouiller la session à la sortie de l'économiseur
 '''
 
 

@@ -140,6 +140,8 @@ STRINGS = {
         "lancement suivant). 0 = jamais."),
     "opt.daemon.idle_minutes.label": "Délai d'inactivité",
     'opt.daemon.idle_minutes.help': "Temps sans activité clavier/souris avant le lancement de l'économiseur. Linux : détecté par Mosaic Saver lui-même. Windows : appliqué au délai de l'écran de veille Windows quand Mosaic Saver est l'écran de veille actif.",
+    "opt.daemon.lock_on_exit.label": "Verrouiller à la sortie",
+    "opt.daemon.lock_on_exit.help": "À la sortie de l'économiseur (souris, clavier), la session est verrouillée : le mot de passe est demandé par l'écran de verrouillage habituel du système. Linux : la mosaïque reste affichée jusqu'à son apparition. Windows : règle la case « À la reprise, afficher l'écran d'ouverture de session ».",
 
     # --- Interface
     "gui.title": "{app} — Configuration",

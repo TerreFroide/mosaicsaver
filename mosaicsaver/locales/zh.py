@@ -101,6 +101,8 @@ STRINGS = {
         "出现）。0 = 从不。"),
     "opt.daemon.idle_minutes.label": "空闲时间",
     'opt.daemon.idle_minutes.help': '键盘和鼠标无操作多久后启动屏幕保护程序。Linux：由 Mosaic Saver 自行检测。Windows：当 Mosaic Saver 为当前屏幕保护程序时，应用到 Windows 屏幕保护程序的等待时间。',
+    "opt.daemon.lock_on_exit.label": "退出时锁定",
+    "opt.daemon.lock_on_exit.help": '屏幕保护程序结束时（鼠标、键盘），会话将被锁定：由系统常用的锁屏界面要求输入密码。Linux：马赛克会一直显示，直到锁屏界面出现。Windows：勾选“在恢复时显示登录屏幕”。',
     "gui.title": "{app} — 设置",
     "gui.file_status": "文件：{path}",
     "btn.preview": "预览",

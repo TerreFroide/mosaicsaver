@@ -71,6 +71,10 @@ The image database and thumbnails are stored in another folder:
 
 Nothing starts while a video is playing, and the desktop's screen lock and sleep work normally.
 
+**Lock on exit** (Startup tab, off by default): when the mouse moves or a key is pressed, the session is locked and the password is asked by the system's usual lock screen. Mosaic Saver never handles the password itself.
+- Linux: the request goes through logind (`loginctl lock-session`), otherwise `org.freedesktop.ScreenSaver` or `xdg-screensaver`. The mosaic stays on screen until the lock screen appears, and the session is also locked if the screen saver stops abnormally.
+- Windows: the option sets the Windows "On resume, display logon screen" box.
+
 In both cases, the database is updated in the background at low priority when it is older than `index.auto_hours` hours (24 by default; see *Database updates*).
 
 ## How it works

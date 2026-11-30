@@ -23,6 +23,8 @@ import subprocess
 import sys
 import time
 
+from . import config as C
+
 
 class Unavailable(Exception):
     pass
@@ -129,7 +131,7 @@ class WaylandIdle:
 # ----------------------------------------------------------------------- GNOME
 def _gdbus(*args):
     r = subprocess.run(["gdbus", "call", "--session", *args], capture_output=True,
-                       text=True, timeout=5)
+                       text=True, timeout=5, env=C.system_env())
     if r.returncode:
         raise Unavailable(r.stderr.strip())
     return r.stdout.strip()
@@ -224,7 +226,8 @@ class SwayIdle:
     def wait_idle(self, timeout_s):
         # swayidle affiche une ligne quand le délai est atteint, puis on l'arrête
         p = subprocess.Popen([self.path, "-w", "timeout", str(max(1, int(timeout_s))),
-                              "echo idle"], stdout=subprocess.PIPE, text=True)
+                              "echo idle"], stdout=subprocess.PIPE, text=True,
+                             env=C.system_env())
         try:
             for line in p.stdout:
                 if line.strip() == "idle":

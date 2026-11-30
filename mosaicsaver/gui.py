@@ -77,7 +77,8 @@ def _quote_exec(arg):
 
 def _systemctl(*args):
     try:
-        r = subprocess.run(["systemctl", "--user", *args], capture_output=True, text=True, timeout=20)
+        r = subprocess.run(["systemctl", "--user", *args], capture_output=True, text=True, timeout=20,
+                           env=C.system_env())
         return r.returncode, (r.stdout + r.stderr).strip()
     except (OSError, subprocess.TimeoutExpired) as e:
         return 1, str(e)
@@ -268,6 +269,9 @@ class ConfigWindow(QMainWindow):
         self.first_run = not self.path.exists()
         self.preview_after_index = False
         self.cfg = C.load(self.path)
+        if IS_WIN and winsaver.is_ours():
+            # la case peut aussi avoir été changée dans le panneau de Windows
+            self.cfg["daemon"]["lock_on_exit"] = winsaver.is_secure()
         i18n.set_language(self.cfg.get("language"))
         apply_direction()
         self.dirty = False
@@ -621,6 +625,7 @@ class ConfigWindow(QMainWindow):
             _systemctl("try-restart", SERVICE_NAME)  # prise en compte du nouveau délai
         if IS_WIN and winsaver.is_ours():
             winsaver.set_timeout(cfg["daemon"]["idle_minutes"])
+            winsaver.set_secure(cfg["daemon"]["lock_on_exit"])
         if ask_reindex and cfg["directories"] != old_dirs and self.worker is None:
             if QMessageBox.question(self, APP_NAME, tr("q.reindex_dirs")) == MB.Yes:
                 self.run_index(False)
@@ -809,7 +814,8 @@ class ConfigWindow(QMainWindow):
 
     def set_windows_saver(self):
         try:
-            winsaver.activate(self.collect()["daemon"]["idle_minutes"])
+            d = self.collect()["daemon"]
+            winsaver.activate(d["idle_minutes"], secure=d["lock_on_exit"])
         except Exception as e:
             QMessageBox.warning(self, APP_NAME, str(e))
         self.refresh_autostart()

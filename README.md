@@ -71,6 +71,10 @@ La base d'images et les vignettes sont dans un autre dossier :
 
 Rien ne se lance pendant une vidéo, et le verrouillage et la mise en veille du bureau fonctionnent normalement.
 
+**Verrouiller à la sortie** (onglet Démarrage, désactivé par défaut) : quand on bouge la souris ou qu'on appuie sur une touche, la session est verrouillée et le mot de passe est demandé par l'écran de verrouillage habituel du système. Mosaic Saver ne gère jamais le mot de passe lui-même.
+- Linux : la demande passe par logind (`loginctl lock-session`), sinon par `org.freedesktop.ScreenSaver` ou `xdg-screensaver`. La mosaïque reste affichée jusqu'à l'apparition de l'écran de verrouillage, et la session est aussi verrouillée si l'économiseur s'arrête anormalement.
+- Windows : l'option règle la case « À la reprise, afficher l'écran d'ouverture de session » de Windows.
+
 Dans les deux cas, la base est mise à jour en arrière-plan, en priorité basse, quand elle a plus de `index.auto_hours` heures (24 par défaut ; voir *Mise à jour de la base*).
 
 ## Fonctionnement

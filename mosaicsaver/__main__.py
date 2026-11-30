@@ -32,10 +32,15 @@ def daemon(cfg, args):
                          + "\n  " + "\n  ".join(errors))
     print(f"idle: {eng.name}, {minutes:g} min", flush=True)
     prog, a = C.self_cmd("run", config=args.config)
+    lock = bool(cfg["daemon"].get("lock_on_exit"))
     while True:
         eng.wait_idle(minutes * 60)
-        # l'économiseur se ferme tout seul au moindre mouvement
-        subprocess.run([prog, *a], cwd=str(C.work_dir()))
+        # l'économiseur se ferme tout seul au moindre mouvement (et verrouille si demandé)
+        r = subprocess.run([prog, *a], cwd=str(C.work_dir()))
+        if lock and r.returncode != 0:
+            # arrêt anormal (plantage, processus tué) : la session ne doit pas rester ouverte
+            from .lock import lock_session
+            lock_session()
 
 
 def selftest():
@@ -141,7 +146,7 @@ def main(argv=None):
                 os.startfile(path)
             else:
                 if shutil.which("xdg-open"):
-                    subprocess.Popen(["xdg-open", str(path)])
+                    subprocess.Popen(["xdg-open", str(path)], env=C.system_env())
             return
         sys.exit(gui_main(path))
     elif args.cmd == "daemon":

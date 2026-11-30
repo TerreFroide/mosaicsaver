@@ -131,6 +131,8 @@ STRINGS = {
         "0 = nunca."),
     "opt.daemon.idle_minutes.label": "Tempo de inatividade",
     'opt.daemon.idle_minutes.help': 'Tempo sem atividade de teclado ou mouse antes de o protetor de tela iniciar. Linux: detectado pelo próprio Mosaic Saver. Windows: aplicado ao tempo de espera da proteção de tela do Windows quando o Mosaic Saver é o ativo.',
+    "opt.daemon.lock_on_exit.label": "Bloquear ao sair",
+    "opt.daemon.lock_on_exit.help": 'Ao sair da proteção de tela (mouse, teclado), a sessão é bloqueada: a senha é pedida pela tela de bloqueio habitual do sistema. Linux: o mosaico continua visível até ela aparecer. Windows: marca a opção «Ao retomar, exibir a tela de logon».',
     "gui.title": "{app} — Configuração",
     "gui.file_status": "Arquivo: {path}",
     "btn.preview": "Pré-visualizar",

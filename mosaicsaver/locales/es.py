@@ -132,6 +132,8 @@ STRINGS = {
         "0 = nunca."),
     "opt.daemon.idle_minutes.label": "Tiempo de inactividad",
     'opt.daemon.idle_minutes.help': 'Tiempo sin actividad de teclado o ratón antes de que se inicie el salvapantallas. Linux: lo detecta el propio Mosaic Saver. Windows: se aplica al tiempo de espera del protector de pantalla de Windows cuando Mosaic Saver es el activo.',
+    "opt.daemon.lock_on_exit.label": "Bloquear al salir",
+    "opt.daemon.lock_on_exit.help": 'Al salir del salvapantallas (ratón, teclado), la sesión se bloquea: la contraseña la pide la pantalla de bloqueo habitual del sistema. Linux: el mosaico sigue visible hasta que aparece. Windows: activa la casilla «Mostrar la pantalla de inicio de sesión al reanudar».',
     "gui.title": "{app} — Configuración",
     "gui.file_status": "Archivo: {path}",
     "btn.preview": "Vista previa",
