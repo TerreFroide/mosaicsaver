@@ -62,16 +62,23 @@ def set_version(v):
 
 
 def asset_sha256(repo, tag, name):
-    """Empreinte d'un fichier de la Release : fournie par l'API GitHub, sinon téléchargement."""
+    """Empreinte d'un fichier de la Release et date de publication de celle-ci.
+
+    L'empreinte vient de l'API GitHub, sinon du téléchargement du fichier ;
+    la date vient de l'API, sinon c'est la date du jour."""
+    date = datetime.date.today().isoformat()
     url = f"https://github.com/{repo}/releases/download/{tag}/{name}"
     try:
         req = urllib.request.Request(f"https://api.github.com/repos/{repo}/releases/tags/{tag}",
                                      headers={"Accept": "application/vnd.github+json",
                                               "User-Agent": "mosaicsaver-release-tool"})
         with urllib.request.urlopen(req, timeout=30) as r:
-            for a in json.load(r).get("assets", []):
-                if a["name"] == name and str(a.get("digest", "")).startswith("sha256:"):
-                    return url, a["digest"].split(":", 1)[1].upper()
+            rel = json.load(r)
+        if rel.get("published_at"):
+            date = rel["published_at"][:10]
+        for a in rel.get("assets", []):
+            if a["name"] == name and str(a.get("digest", "")).startswith("sha256:"):
+                return url, a["digest"].split(":", 1)[1].upper(), date
     except Exception as e:
         print(f"(API GitHub indisponible : {e} ; téléchargement du fichier)")
     h = hashlib.sha256()
@@ -79,11 +86,11 @@ def asset_sha256(repo, tag, name):
     with urllib.request.urlopen(req, timeout=300) as r:
         for chunk in iter(lambda: r.read(1 << 20), b""):
             h.update(chunk)
-    return url, h.hexdigest().upper()
+    return url, h.hexdigest().upper(), date
 
 
 def winget(repo, v, out):
-    url, sha = asset_sha256(repo, f"v{v}", f"MosaicSaver-Setup-{v}.exe")
+    url, sha, date = asset_sha256(repo, f"v{v}", f"MosaicSaver-Setup-{v}.exe")
     d = out / "winget" / "manifests" / "d" / "DenisGrenier" / "MosaicSaver" / v
     d.mkdir(parents=True, exist_ok=True)
     head = "# yaml-language-server: $schema=https://aka.ms/winget-manifest.{}.%s.schema.json\n\n" % SCHEMA
@@ -105,7 +112,7 @@ InstallModes:
 - silentWithProgress
 UpgradeBehavior: install
 ProductCode: '{INNO_APPID}_is1'
-ReleaseDate: {datetime.date.today().isoformat()}
+ReleaseDate: {date}
 Installers:
 - Architecture: x64
   InstallerUrl: {url}
