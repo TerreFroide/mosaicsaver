@@ -84,6 +84,21 @@ def _systemctl(*args):
         return 1, str(e)
 
 
+def _start_detached(prog, args):
+    """Relance ce programme, détaché. L'environnement d'origine est rétabli : l'AppImage
+    démarre par /bin/sh, qui planterait avec les bibliothèques embarquées."""
+    env = QtCore.QProcessEnvironment()
+    for k, v in C.system_env().items():
+        env.insert(k, v)
+    p = QProcess()
+    p.setProgram(prog)
+    p.setArguments(args)
+    p.setWorkingDirectory(str(C.work_dir()))
+    p.setProcessEnvironment(env)
+    ok = p.startDetached()
+    return ok[0] if isinstance(ok, tuple) else ok
+
+
 def apply_direction():
     """Arabe, ourdou : interface de droite à gauche."""
     app = QApplication.instance()
@@ -694,15 +709,14 @@ class ConfigWindow(QMainWindow):
         tmp = C.cache_dir() / "preview.toml"   # aperçu avec les réglages non enregistrés
         C.save(cfg, tmp)
         prog, args = C.self_cmd("preview", config=tmp)
-        ok = QProcess.startDetached(prog, args, str(C.work_dir()))
-        if not (ok[0] if isinstance(ok, tuple) else ok):
+        if not _start_detached(prog, args):
             QMessageBox.warning(self, APP_NAME, tr("msg.preview_failed"))
 
     def fullscreen(self):
         if self.dirty and not self.save():
             return
         prog, args = C.self_cmd("run", config=self.path)
-        QProcess.startDetached(prog, args, str(C.work_dir()))
+        _start_detached(prog, args)
 
     def refresh_db_status(self):
         p = db_path()

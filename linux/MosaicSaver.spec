@@ -18,7 +18,7 @@ a = Analysis(
     pathex=[str(root)],
     datas=datas,
     hiddenimports=["pi_heif", f"{qt}.QtCore", f"{qt}.QtGui", f"{qt}.QtWidgets"],
-    excludes=["pillow_heif", other, "PyQt5", "tkinter", "matplotlib", "IPython", "pytest",
+    excludes=["pillow_heif", other, "PyQt5", "tkinter", "matplotlib", "IPython", "pytest", "readline",
               f"{qt}.QtWebEngineCore", f"{qt}.QtWebEngineWidgets", f"{qt}.QtQml",
               f"{qt}.QtQuick", f"{qt}.QtMultimedia", f"{qt}.Qt3DCore", f"{qt}.QtPdf"],
     noarchive=False,
@@ -28,7 +28,9 @@ a = Analysis(
 #   ne sait pas lire la configuration des distributions récentes
 #   (« Fontconfig error: … invalid attribute 'xsi:nil' »). Qt prend donc celles du système ;
 # - module de thème GTK3 de Qt et la pile GTK qu'il entraîne. Qt utilise à la place
-#   son style Fusion et le portail XDG pour les dialogues de fichiers.
+#   son style Fusion et le portail XDG pour les dialogues de fichiers ;
+# - readline et tinfo : le /bin/sh des distributions récentes (bash 5.3) plante s'il
+#   charge la version d'Ubuntu 22.04 (« undefined symbol: rl_full_quoting_desired »).
 SYSTEM_LIBS = {
     "libfontconfig.so.1", "libfreetype.so.6", "libexpat.so.1", "libharfbuzz.so.0",
     "libgraphite2.so.3", "libpng16.so.16",
@@ -36,6 +38,7 @@ SYSTEM_LIBS = {
     "libpango-1.0.so.0", "libpangocairo-1.0.so.0", "libpangoft2-1.0.so.0",
     "libcairo.so.2", "libcairo-gobject.so.2", "libpixman-1.so.0", "libepoxy.so.0",
     "libatk-1.0.so.0", "libatk-bridge-2.0.so.0", "libatspi.so.0",
+    "libreadline.so.8", "libtinfo.so.6",
     "libfribidi.so.0", "libthai.so.0", "libdatrie.so.1",
 }
 a.binaries = [b for b in a.binaries if Path(b[0]).name not in SYSTEM_LIBS]

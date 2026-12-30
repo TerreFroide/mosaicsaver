@@ -648,7 +648,7 @@ class Saver:
             return False
         prog, args = C.self_cmd("index", config=self.cfg.get("_path"))
         kw = {"stdin": subprocess.DEVNULL, "stdout": subprocess.DEVNULL,
-              "stderr": subprocess.DEVNULL, "cwd": str(C.work_dir())}
+              "stderr": subprocess.DEVNULL, "cwd": str(C.work_dir()), "env": C.system_env()}
         if sys.platform == "win32":
             kw["creationflags"] = 0x08000000 | 0x00004000  # CREATE_NO_WINDOW | BELOW_NORMAL
         else:

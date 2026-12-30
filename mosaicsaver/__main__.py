@@ -36,7 +36,7 @@ def daemon(cfg, args):
     while True:
         eng.wait_idle(minutes * 60)
         # l'économiseur se ferme tout seul au moindre mouvement (et verrouille si demandé)
-        r = subprocess.run([prog, *a], cwd=str(C.work_dir()))
+        r = subprocess.run([prog, *a], cwd=str(C.work_dir()), env=C.system_env())
         if lock and r.returncode != 0:
             # arrêt anormal (plantage, processus tué) : la session ne doit pas rester ouverte
             from .lock import lock_session
