@@ -80,6 +80,7 @@
     </agreement_section>
   </agreement>
   <releases>
+    <release version="0.2.3" date="2027-01-02"/>
     <release version="0.2.2" date="2026-12-30"/>
     <release version="0.2.1" date="2026-11-30"/>
     <release version="0.2.0" date="2026-11-30"/>
