@@ -1,4 +1,4 @@
-# Mosaic Saver — Copyright (c) 2026 Denis Grenier & Claude AI (Anthropic) — licence PolyForm Noncommercial 1.0.0
+# Mosaic Saver — Copyright (c) 2026 Denis Grenier — licence PolyForm Noncommercial 1.0.0
 # Service utilisateur systemd (modèle). Le plus simple : cocher la case de l'onglet
 # Démarrage dans la configuration. Manuellement, depuis le dossier du projet :
 #   sed "s|@INSTALL_DIR@|$PWD|g" mosaicsaver.service > ~/.config/systemd/user/mosaicsaver.service

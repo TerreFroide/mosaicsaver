@@ -1,4 +1,4 @@
-# Mosaic Saver — Copyright (c) 2026 Denis Grenier & Claude AI (Anthropic)
+# Mosaic Saver — Copyright (c) 2026 Denis Grenier
 # Licence PolyForm Noncommercial 1.0.0 — voir le fichier LICENSE.
 """Conversions de couleur (sRGB -> CIE L*a*b*) et correction colorimétrique."""
 import numpy as np

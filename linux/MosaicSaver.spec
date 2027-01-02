@@ -1,5 +1,5 @@
 # -*- mode: python ; coding: utf-8 -*-
-# Mosaic Saver — Copyright (c) 2026 Denis Grenier & Claude AI (Anthropic) — licence PolyForm Noncommercial 1.0.0
+# Mosaic Saver — Copyright (c) 2026 Denis Grenier — licence PolyForm Noncommercial 1.0.0
 # PyInstaller (Linux) : pyinstaller --noconfirm --clean linux/MosaicSaver.spec
 # Produit dist/MosaicSaver/, ensuite emballé en AppImage par linux/build-appimage.sh.
 import importlib.util
@@ -7,7 +7,7 @@ from pathlib import Path
 
 root = Path(SPECPATH).parent
 datas = [(str(root / f), ".") for f in
-         ("README.md", "README.en.md", "LICENSE", "THIRD-PARTY-NOTICES.md", "icon.png") if (root / f).exists()]
+         ("README.md", "README.en.md", "LICENSE", "PRIVACY.md", "PRIVACY.fr.md", "THIRD-PARTY-NOTICES.md", "icon.png") if (root / f).exists()]
 
 # une seule liaison Qt : PySide6 si disponible (construction officielle), sinon PyQt6
 qt = "PySide6" if importlib.util.find_spec("PySide6") else "PyQt6"

@@ -1,4 +1,4 @@
-﻿# Mosaic Saver — Copyright (c) 2026 Denis Grenier & Claude AI (Anthropic) — licence PolyForm Noncommercial 1.0.0
+﻿# Mosaic Saver — Copyright (c) 2026 Denis Grenier — licence PolyForm Noncommercial 1.0.0
 # Construit la version Windows : dist\MosaicSaver\ (exe + scr) puis l'installateur.
 # Prérequis : Python 3.11+ (python.org ou « winget install Python.Python.3.13 »)
 #             Inno Setup 6 pour l'installateur (« winget install JRSoftware.InnoSetup »)

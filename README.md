@@ -148,12 +148,18 @@ Mosaic Saver est une réalisation indépendante qui ne reprend ni code ni ressou
 
 Si vous aimez ce logiciel, plutôt que de me payer une bière, je vous propose de verser quelque chose à une association caritative de votre choix. ❤
 
+## Confidentialité
+
+Tout reste sur votre ordinateur : Mosaic Saver n'envoie rien sur le réseau. Voir la [politique de confidentialité](https://github.com/TerreFroide/mosaicsaver/blob/main/PRIVACY.fr.md).
+
 ## Licence
 
-Copyright © 2026 Denis Grenier & Claude AI (Anthropic). Mosaic Saver est distribué sous **licence PolyForm Noncommercial 1.0.0** (fichier `LICENSE`).
+Copyright © 2026 Denis Grenier. Mosaic Saver est distribué sous **licence PolyForm Noncommercial 1.0.0** (fichier `LICENSE`).
 - **Gratuit pour tout usage non commercial** : usage personnel, loisir, étude, recherche…
 - **Gratuit pour les associations et organismes caritatifs**, ainsi que pour les établissements d'enseignement, les organismes publics de recherche et de santé et les administrations.
 - Copie, modification et redistribution sont autorisées dans ce même cadre, en conservant la licence et la ligne `Required Notice:`.
-- Tout usage commercial nécessite une licence distincte accordée par les auteurs.
+- Tout usage commercial nécessite une licence distincte accordée par l'auteur.
+
+Conçu par Denis Grenier, développé avec l'aide de Claude AI (Anthropic).
 
 Le code source est consultable, mais ce n'est pas une licence « open source » au sens de l'OSI, puisque l'usage commercial y est restreint.

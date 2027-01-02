@@ -1,4 +1,4 @@
-# Mosaic Saver — Copyright (c) 2026 Denis Grenier & Claude AI (Anthropic)
+# Mosaic Saver — Copyright (c) 2026 Denis Grenier
 # Licence PolyForm Noncommercial 1.0.0 — voir le fichier LICENSE.
 """Traductions. La langue suit celle du système, sauf si `language` est fixé
 dans la configuration. Pour ajouter une langue : copier locales/en.py en

@@ -1,4 +1,4 @@
-# Mosaic Saver — Copyright (c) 2026 Denis Grenier & Claude AI (Anthropic)
+# Mosaic Saver — Copyright (c) 2026 Denis Grenier
 # Licence PolyForm Noncommercial 1.0.0 — voir le fichier LICENSE.
 """Structure de toutes les options (les textes sont dans locales/*.py :
 clés opt.<id>.label et opt.<id>.help, tab.<nom>.title et tab.<nom>.desc)."""

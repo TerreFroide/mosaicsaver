@@ -1,4 +1,4 @@
-# Mosaic Saver — Copyright (c) 2026 Denis Grenier & Claude AI (Anthropic) — licence PolyForm Noncommercial 1.0.0
+# Mosaic Saver — Copyright (c) 2026 Denis Grenier — licence PolyForm Noncommercial 1.0.0
 # Construit l'installateur Windows et l'AppImage Linux à chaque étiquette « v* »
 # (ex. git tag v0.1.0 && git push --tags) et les publie dans une « Release » GitHub.
 # Lancement manuel possible : onglet Actions → build → Run workflow.

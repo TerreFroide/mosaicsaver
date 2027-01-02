@@ -1,4 +1,4 @@
-﻿; Mosaic Saver — Copyright (c) 2026 Denis Grenier & Claude AI (Anthropic) — licence PolyForm Noncommercial 1.0.0
+﻿; Mosaic Saver — Copyright (c) 2026 Denis Grenier — licence PolyForm Noncommercial 1.0.0
 ; Installateur Inno Setup 6 : installe pour l'utilisateur courant (pas de droits admin),
 ; enregistre l'écran de veille et ajoute un raccourci « Mosaic Saver » au menu Démarrer.
 #define AppName "Mosaic Saver"
@@ -8,8 +8,8 @@
 AppId={{6F3B2C1E-8A4D-4E5B-9C7A-2D1E0F4B5A69}
 AppName={#AppName}
 AppVersion={#AppVersion}
-AppPublisher=Denis Grenier & Claude AI (Anthropic)
-AppCopyright=Copyright (c) 2026 Denis Grenier & Claude AI (Anthropic)
+AppPublisher=Denis Grenier
+AppCopyright=Copyright (c) 2026 Denis Grenier
 DefaultDirName={localappdata}\Programs\MosaicSaver
 DefaultGroupName={#AppName}
 DisableProgramGroupPage=yes

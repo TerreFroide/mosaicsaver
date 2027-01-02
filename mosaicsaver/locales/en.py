@@ -1,4 +1,4 @@
-# Mosaic Saver — Copyright (c) 2026 Denis Grenier & Claude AI (Anthropic)
+# Mosaic Saver — Copyright (c) 2026 Denis Grenier
 # PolyForm Noncommercial 1.0.0 License — see the LICENSE file.
 """English (also the fallback language). Copy this file to add a new language."""
 

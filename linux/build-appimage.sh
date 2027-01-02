@@ -1,5 +1,5 @@
 #!/bin/sh
-# Mosaic Saver — Copyright (c) 2026 Denis Grenier & Claude AI (Anthropic) — licence PolyForm Noncommercial 1.0.0
+# Mosaic Saver — Copyright (c) 2026 Denis Grenier — licence PolyForm Noncommercial 1.0.0
 # Construit dist/MosaicSaver-<version>-x86_64.AppImage (un seul fichier, sans installation).
 # Pour une compatibilité maximale, construire sur une distribution ancienne
 # (ex. Ubuntu 22.04, comme le fait .github/workflows/build.yml) : l'AppImage

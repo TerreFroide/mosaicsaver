@@ -148,12 +148,18 @@ Mosaic Saver is an independent implementation that reuses no code or assets from
 
 If you enjoy this software, rather than buying me a beer, please donate something to a charity of your choice. ❤
 
+## Privacy
+
+Everything stays on your computer: Mosaic Saver sends nothing over the network. See the [privacy policy](https://github.com/TerreFroide/mosaicsaver/blob/main/PRIVACY.md).
+
 ## License
 
-Copyright © 2026 Denis Grenier & Claude AI (Anthropic). Mosaic Saver is distributed under the **PolyForm Noncommercial 1.0.0 license** (`LICENSE` file).
+Copyright © 2026 Denis Grenier. Mosaic Saver is distributed under the **PolyForm Noncommercial 1.0.0 license** (`LICENSE` file).
 - **Free for any non-commercial use**: personal use, hobby, study, research…
 - **Free for charitable organizations**, as well as for educational institutions, public research and health organizations, and government institutions.
 - Copying, modifying and redistributing are allowed within the same scope, provided the license and the `Required Notice:` line are kept.
-- Any commercial use requires a separate license granted by the authors.
+- Any commercial use requires a separate license granted by the author.
+
+Designed by Denis Grenier, developed with the assistance of Claude AI (Anthropic).
 
 The source code is available, but this is not an "open source" license in the OSI sense, since commercial use is restricted.

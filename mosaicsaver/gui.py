@@ -1,4 +1,4 @@
-# Mosaic Saver — Copyright (c) 2026 Denis Grenier & Claude AI (Anthropic)
+# Mosaic Saver — Copyright (c) 2026 Denis Grenier
 # Licence PolyForm Noncommercial 1.0.0 — voir le fichier LICENSE.
 """Interface graphique de configuration (Qt 6 : PySide6 ou PyQt6), multilingue."""
 import copy
@@ -44,7 +44,7 @@ from .indexer import db_path, run_index
 ROOT = C.app_root()
 ICON = ROOT / "icon.png"
 APP_NAME = "Mosaic Saver"
-COPYRIGHT = "Copyright © 2026 Denis Grenier & Claude AI (Anthropic)"
+COPYRIGHT = "Copyright © 2026 Denis Grenier"
 SERVICE_NAME = "mosaicsaver.service"
 SERVICE_FILE = Path.home() / ".config" / "systemd" / "user" / SERVICE_NAME
 DESKTOP_FILE = Path.home() / ".local" / "share" / "applications" / "mosaicsaver-config.desktop"

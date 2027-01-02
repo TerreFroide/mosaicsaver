@@ -1,4 +1,4 @@
-# Mosaic Saver — Copyright (c) 2026 Denis Grenier & Claude AI (Anthropic)
+# Mosaic Saver — Copyright (c) 2026 Denis Grenier
 # Licence PolyForm Noncommercial 1.0.0 — voir le fichier LICENSE.
 """Moteur d'affichage : zoom infini en photomosaïque (SDL2 via pygame-ce, rendu GPU).
 Une fenêtre plein écran par moniteur, chacune avec sa propre mosaïque."""

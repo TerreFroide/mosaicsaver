@@ -1,5 +1,5 @@
 # -*- mode: python ; coding: utf-8 -*-
-# Mosaic Saver — Copyright (c) 2026 Denis Grenier & Claude AI (Anthropic) — licence PolyForm Noncommercial 1.0.0
+# Mosaic Saver — Copyright (c) 2026 Denis Grenier — licence PolyForm Noncommercial 1.0.0
 # PyInstaller : pyinstaller --noconfirm --clean windows/MosaicSaver.spec
 # Produit dist/MosaicSaver/ (mode « dossier » : démarrage rapide, indispensable
 # pour un économiseur d'écran lancé souvent).
@@ -8,7 +8,7 @@ from pathlib import Path
 
 root = Path(SPECPATH).parent
 datas = [(str(root / f), ".") for f in
-         ("README.md", "README.en.md", "LICENSE", "THIRD-PARTY-NOTICES.md", "icon.png") if (root / f).exists()]
+         ("README.md", "README.en.md", "LICENSE", "PRIVACY.md", "PRIVACY.fr.md", "THIRD-PARTY-NOTICES.md", "icon.png") if (root / f).exists()]
 
 a = Analysis(
     [str(root / "launcher.py")],

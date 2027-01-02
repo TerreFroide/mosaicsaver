@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Mosaic Saver — Copyright (c) 2026 Denis Grenier & Claude AI (Anthropic)
+# Mosaic Saver — Copyright (c) 2026 Denis Grenier
 # Licence PolyForm Noncommercial 1.0.0 — voir le fichier LICENSE.
 """Outils de publication (Python standard uniquement).
 
@@ -122,15 +122,16 @@ ManifestVersion: {SCHEMA}
 """,
         f"{PKG_ID}.locale.en-US.yaml": head.format("defaultLocale") + common + f"""\
 PackageLocale: en-US
-Publisher: Denis Grenier & Claude AI (Anthropic)
+Publisher: Denis Grenier
 PublisherUrl: {home}
 PublisherSupportUrl: {home}/issues
-Author: Denis Grenier & Claude AI (Anthropic)
+PrivacyUrl: {home}/blob/main/PRIVACY.md
+Author: Denis Grenier
 PackageName: Mosaic Saver
 PackageUrl: {home}
 License: PolyForm Noncommercial 1.0.0
 LicenseUrl: {home}/blob/main/LICENSE
-Copyright: Copyright (c) 2026 Denis Grenier & Claude AI (Anthropic)
+Copyright: Copyright (c) 2026 Denis Grenier
 ShortDescription: Screen saver with an infinite photo-mosaic zoom made from your own photos.
 Description: |-
   Mosaic Saver shows one of your photos, then zooms into it endlessly: the photo becomes
@@ -151,7 +152,8 @@ ManifestVersion: {SCHEMA}
 """,
         f"{PKG_ID}.locale.fr-FR.yaml": head.format("locale") + common + f"""\
 PackageLocale: fr-FR
-Publisher: Denis Grenier & Claude AI (Anthropic)
+Publisher: Denis Grenier
+PrivacyUrl: {home}/blob/main/PRIVACY.fr.md
 PackageName: Mosaic Saver
 License: PolyForm Noncommercial 1.0.0
 ShortDescription: Économiseur d'écran à zoom infini en photomosaïque, réalisé avec vos propres photos.
